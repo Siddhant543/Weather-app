@@ -11,13 +11,9 @@ import json
 
 # Load the API key from the .env file
 def config():
-    if getattr(sys, "frozen", False):
-        app_path = Path(sys.executable).parent
-    else:
-        app_path = Path(__file__).parent
-    env_path = app_path / ".env"
-    load_dotenv(env_path)
-    return os.getenv("api_key")
+    load_dotenv()
+    api_key = os.getenv("api_key")
+    return api_key
 
 # Check for internet connection is called in getdata()
 def checkInternet(host="1.1.1.1", timeout=3):
