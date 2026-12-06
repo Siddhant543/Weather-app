@@ -56,18 +56,22 @@ name=Label(win,text="Weather App",font=("Time New Roman",40,"bold"))
 name.place(x=25,y=50,height=50,width=450)
 
 cityName=StringVar()
+
+# Load the states and cities from the JSON file
 with open("india_states_cities.json") as file:
     states_cities = json.load(file)
 keys=list(states_cities.keys())
-
 state=ttk.Combobox(win,values=keys,font=("Time New Roman",20),state="readonly")
 state.set("Select a state")
+
+# Update the cities combobox based on the selected state
 def update_cities(event):
     select_state = state.get()
     cities = states_cities.get(select_state, [])
     city.config(values=cities)
     city.set("Select a city")
 state.bind("<<ComboboxSelected>>", update_cities)
+
 city=ttk.Combobox(win,values=[],font=("Time New Roman",20),state="readonly",textvariable=cityName)
 city.set("Select a city")
 
