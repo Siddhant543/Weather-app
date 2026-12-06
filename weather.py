@@ -33,7 +33,8 @@ def getData():
         root.destroy()
     
     city=cityName.get()
-    data=requests.get("https://api.openweathermap.org/data/2.5/weather?q="+city+"&appid="+config()).json()
+    api_key = config()
+    data=requests.get("https://api.openweathermap.org/data/2.5/weather?q="+city+"&appid="+api_key).json()
     climate1.config(text=data["weather"][0]["main"])
     hum1.config(text=str(int(data["main"]["humidity"]))+"%")
     temp1.config(text=str(int(data["main"]["temp"]-273.15))+"°C")
