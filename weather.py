@@ -4,8 +4,6 @@ from tkinter import messagebox
 import http.client
 import requests
 import os
-import sys
-from pathlib import Path
 from dotenv import load_dotenv
 import json
 
