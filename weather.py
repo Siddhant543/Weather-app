@@ -4,14 +4,18 @@ from tkinter import messagebox
 import http.client
 import requests
 import os
+import sys
 from dotenv import load_dotenv
 import json
 
 # Load the API key from the .env file
-def config():
-    load_dotenv()
-    api_key = os.getenv("api_key")
-    return api_key
+if getattr(sys, 'frozen', False):
+    base= os.path.dirname(sys.executable)
+else:
+    base= os.path.dirname(os.path.abspath(__file__))
+env= os.path.join(base, ".env")
+load_dotenv(env)
+api_key = os.getenv("api_key")
 
 # Check for internet connection is called in getdata()
 def checkInternet(host="1.1.1.1", timeout=3):
@@ -33,7 +37,7 @@ def getData():
         root.destroy()
     
     city=cityName.get()
-    data=requests.get("https://api.openweathermap.org/data/2.5/weather?q="+city+"&appid="+config()).json()
+    data=requests.get("https://api.openweathermap.org/data/2.5/weather?q="+city+"&appid="+api_key).json()
     climate1.config(text=data["weather"][0]["main"])
     hum1.config(text=str(int(data["main"]["humidity"]))+"%")
     temp1.config(text=str(int(data["main"]["temp"]-273.15))+"°C")
