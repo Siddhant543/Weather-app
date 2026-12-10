@@ -1,0 +1,13 @@
+Create .env file in folder that has exe file
+
+HOW TO CREATE ENV FILE 
+1.Create a txt file
+2.Open txt file 
+3.Press ctrl+shift+s 
+4.Select save as type to all file from text documents(*txt)
+5.Set file name to .env 
+
+In env file paste your api key in following manner:
+api_key = dqidqiwjoiqwjdoqjdoqjoqjdqooqjdq
+
+Note: You can get a api key from https://openweathermap.org/api by signing in
