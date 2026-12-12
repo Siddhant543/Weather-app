@@ -9,7 +9,7 @@ import json
 
 # Load the API key from the .env file
 load_dotenv()
-api_key = os.getenv("api_key")
+api_key = str(os.getenv("api_key"))
 
 # Check for internet connection is called in getdata()
 def checkInternet(host="1.1.1.1", timeout=8):
