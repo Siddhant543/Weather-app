@@ -8,10 +8,8 @@ from dotenv import load_dotenv
 import json
 
 # Load the API key from the .env file
-def config():
-    load_dotenv()
-    api_key = os.getenv("api_key")
-    return api_key
+load_dotenv()
+api_key = os.getenv("api_key")
 
 # Check for internet connection is called in getdata()
 def checkInternet(host="1.1.1.1", timeout=8):
@@ -33,12 +31,12 @@ def getData():
         root.destroy()
     
     city=cityName.get()
-    data=requests.get("https://api.openweathermap.org/data/2.5/weather?q="+city+"&appid="+config()).json()
+    data=requests.get("https://api.openweathermap.org/data/2.5/weather?q="+city+"&appid="+api_key).json()
     
-    if data["cod"]=="401":
+    if data.get("cod") == 401:
         root =Tk()
         root.withdraw()
-        messagebox.showerror("API Key Error", "Invalid API key. Please read the requirements.")
+        messagebox.showerror("API Key Error", "Invalid API key. Please read the requirement.")
         root.destroy()
     
     climate1.config(text=data["weather"][0]["main"])
@@ -101,7 +99,6 @@ pressure=Label(win,text="Pressure",font=("Time New Roman",10,"bold"))
 pressure.place(x=25,y=540,height=50,width=210)
 pressure1=Label(win,text="",font=("Time New Roman",10,"bold"))
 pressure1.place(x=250,y=540,height=50,width=210)
-
 
 
 win.mainloop()
